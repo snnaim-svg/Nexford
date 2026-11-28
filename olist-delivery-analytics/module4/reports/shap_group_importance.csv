@@ -1,0 +1,11 @@
+feature_group,mean_abs_log_odds_contribution
+Purchase month,0.9055611242808682
+Planned delivery promise (days),0.674058675630067
+Customer macroregion,0.4155440200996512
+Main product category,0.22238907165384775
+Freight amount,0.13836463096544133
+Purchase weekday,0.12967054910468134
+Seller macroregion,0.1076237145086391
+Purchase hour,0.08596018248394649
+Number of items,0.04301783070865379
+Basket value,0.01994372495992158
