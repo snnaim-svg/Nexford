@@ -1,0 +1,3 @@
+.streamlit/secrets.toml
+presentation/.build/
+__pycache__/
