@@ -137,7 +137,11 @@ with tabs[1]:
     ex_df = pd.DataFrame(examples)
     ex_probs = MODEL.predict_proba(ex_df[MODEL.feature_names_in_] if hasattr(MODEL,"feature_names_in_") else ex_df.drop(columns="Example"))[:,1]
     ex_df["Estimated probability"] = [f"{x:.1%}" for x in ex_probs]
-    ex_df["Plain-language reading"] = ["Score is above the review threshold; inspect service context.","Score is above the review threshold; regional and timing patterns contribute.","Score is below the review threshold; this is not a guarantee of on-time delivery."]
+    ex_df["Plain-language reading"] = [
+        (f"Above the {THRESHOLD:.1%} review threshold; prioritize for human review. This is not a delivery guarantee." if score >= THRESHOLD
+         else f"Below the {THRESHOLD:.1%} review threshold; lower review priority, not a guarantee of on-time delivery.")
+        for score in ex_probs
+    ]
     st.dataframe(ex_df[["Example","Estimated probability","Plain-language reading"]],hide_index=True,use_container_width=True)
     st.caption("The three examples are made-up feature combinations for demonstration only; they are scored by the saved Module 4 model and are not rows from the Olist data.")
 
