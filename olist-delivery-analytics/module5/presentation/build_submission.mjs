@@ -168,15 +168,16 @@ function buildMain(){
   }
   // 14 live dashboard and NXU-style references
   {
-    const s=newSlide(p,C.navy);txt(s,'Live dashboard & references',64,42,1080,52,33,C.white,true);txt(s,'Live dashboard',66,111,220,23,14,C.mint,true);txt(s,'https://olist-delivery-risk-sandra.streamlit.app/',66,143,1100,33,22,C.gold,true);txt(s,'Human review only · Course prototype · Not approved for operational decisions',66,180,1100,25,14,'#D5E4EE');
+    const s=newSlide(p,C.navy);txt(s,'Live dashboard & references',64,42,1080,52,33,C.white,true);txt(s,'Live dashboard',66,111,220,23,14,C.mint,true);txt(s,'https://olist-delivery-risk-sandra.streamlit.app/',66,143,1100,33,22,C.gold,true);txt(s,'Interactive Streamlit dashboard (Streamlit, n.d.) · Human review only · Course prototype',66,180,1100,25,14,'#D5E4EE');
     const refs=[
       'Olist. (2018). Brazilian E-Commerce Public Dataset [Data set]. Kaggle. https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce',
       'Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems, 30, 4765–4774. https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html',
       'Fairlearn contributors. (n.d.). Common fairness metrics. Retrieved November 29, 2026, from https://fairlearn.org/main/user_guide/assessment/common_fairness_metrics.html',
-      'Tabassi, E. (2023). Artificial intelligence risk management framework (AI RMF 1.0) (NIST AI 100-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1'
+      'Tabassi, E. (2023). Artificial intelligence risk management framework (AI RMF 1.0) (NIST AI 100-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1',
+      'Streamlit. (n.d.). Build advanced dashboards. Streamlit Docs. Retrieved November 30, 2026, from https://docs.streamlit.io/develop/concepts/design/dashboards'
     ];
-    refs.forEach((r,i)=>{circle(s,72,235+i*94,22,i===0?C.mint:C.gold);txt(s,r,110,232+i*94,1095,72,14,C.white,false);});
-    note(s,'The live dashboard is deployed at https://olist-delivery-risk-sandra.streamlit.app/. NXU-style APA references for public sources: Olist (2018), Lundberg and Lee (2017), Fairlearn contributors (n.d.; retrieved November 29, 2026), and Tabassi (2023). Internal course traceability: Module 1 Vision and Ethical AI Charter; Module 2 Project Overview and Privacy Plan; Module 4 Model Validation Report.');
+    refs.forEach((r,i)=>{circle(s,72,225+i*88,22,i===0?C.mint:C.gold);txt(s,r,110,222+i*88,1095,68,14,C.white,false);});
+    note(s,'The live dashboard is deployed at https://olist-delivery-risk-sandra.streamlit.app/. NXU-style APA references for public sources: Olist (2018), Lundberg and Lee (2017), Fairlearn contributors (n.d.; retrieved November 29, 2026), Tabassi (2023), and Streamlit (n.d.; retrieved November 30, 2026). Internal course traceability: Module 1 Vision and Ethical AI Charter; Module 2 Project Overview and Privacy Plan; Module 4 Model Validation Report.');
   }
   return p;
 }
