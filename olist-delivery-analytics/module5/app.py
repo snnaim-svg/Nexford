@@ -78,7 +78,7 @@ with tabs[0]:
         st.plotly_chart(fig, use_container_width=True)
     with right:
         st.image(M4 / "reports" / "figures" / "confusion_matrix.png", caption=f"Test confusion counts at the validation-selected threshold ({THRESHOLD:.3f})", use_container_width=True)
-    st.markdown(f"<div class='callout'><b>Business readout:</b> the recall-focused threshold finds {test_late-missed:,} of {test_late:,} late deliveries, but flags {alerts:,} of {METRICS['test_rows']:,} orders. Operations has not agreed to that review volume. The model is not ready for a pilot.</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='callout'><b>Business readout:</b> the recall-focused threshold finds {test_late-missed:,} of {test_late:,} late deliveries, but flags {alerts:,} of {METRICS['test_rows']:,} orders. No operational review-capacity limit has been documented. The model is not ready for a pilot.</div>", unsafe_allow_html=True)
     st.image(M4 / "reports" / "figures" / "precision_recall_curve.png", caption="Across thresholds, finding more late orders requires accepting more false alerts. The dashed line is the test late-order prevalence.", use_container_width=True)
     with st.expander("Plain-language model explanation"):
         st.write("The model learned patterns from historical orders. For a new order, it compares checkout details with those past patterns and returns a probability. A higher probability means the order resembles examples that were late in the training data. It does not know the true cause of a delay and cannot predict current carrier conditions unless those inputs are added and validated.")

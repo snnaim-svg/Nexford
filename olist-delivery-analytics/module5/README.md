@@ -25,7 +25,7 @@ The app entrypoint is `module5/app.py`; its dependency file is `module5/requirem
 
 ## Important interpretation limits
 
-The test set contains 19,294 orders and a 5.3% late-delivery rate. At the validation-selected F2 threshold, the model finds 928 of 1,021 late orders (90.9% recall), while flagging 12,981 orders; precision is 7.1%. Operations have not approved this alert volume, so the dashboard explicitly says the model is not ready for a pilot. Regional metrics compare operational macroregions only: no protected demographic attributes are present, so demographic fairness cannot be concluded. Sample predictions in the dashboard are hypothetical feature combinations, not observed Olist records.
+The test set contains 19,294 orders and a 5.3% late-delivery rate. At the validation-selected F2 threshold, the model finds 928 of 1,021 late orders (90.9% recall), while flagging 12,981 orders; precision is 7.1%. No operational review-capacity limit is documented, so the dashboard says the model is not ready for a pilot. Regional metrics compare operational macroregions only: no protected demographic attributes are present, so demographic fairness cannot be concluded. Sample predictions in the dashboard are hypothetical feature combinations, not observed Olist records.
 
 ## Sources
 
