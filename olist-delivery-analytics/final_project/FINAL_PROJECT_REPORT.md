@@ -136,6 +136,6 @@ U.S. Department of Health and Human Services. (n.d.). *Covered entities and busi
 - **Public monitoring URL:** Not available; deploy and connect a real event feed before claiming monitoring.
 - **Project board screenshot:** repository image is sprint planning with Ready statuses; completion screenshot is not available.
 - **MLflow screenshot/public tracking link:** not available; run metadata are local.
-- **AI Disclosure Form:** [Module 4 AI Disclosure Form](https://github.com/snnaim-svg/Nexford/blob/codex/module4-olist-explainability/olist-delivery-analytics/module4/docs/ai_disclosure_form.docx).
+- **AI Disclosure Form:** excluded from this GitHub repository at the owner's request; submit separately through the course portal if required.
 - **Final Project code additions:** `final_project/`, `.github/workflows/final-project-ci.yml`, and root `docker-compose.final.yml`.
 - **Module 4 feedback review:** [Performance and MLflow corrective-action note](https://github.com/snnaim-svg/Nexford/blob/codex/final-project-integration/olist-delivery-analytics/final_project/MODULE4_FEEDBACK_REVIEW.md).

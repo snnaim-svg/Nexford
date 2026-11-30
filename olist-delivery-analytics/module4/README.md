@@ -16,7 +16,7 @@ The script writes charts, metrics, fairness results, model artifacts, and an MLf
 - `validation_report.md` and `validation_report.docx`
 - `notebooks/shap_and_fairness.ipynb`
 - `reports/fairness_metrics.csv`, `reports/metrics.json`, and plots
-- `docs/model_card.md` and `docs/ai_disclosure_form.docx`
+- `docs/model_card.md`; the AI Disclosure Form is retained separately and is not stored in this GitHub repository.
 - `model_artifacts/delivery_risk_model.joblib`
 - `api.py` with `/predict`
 - `mlruns/` experiment data (local and not committed)
