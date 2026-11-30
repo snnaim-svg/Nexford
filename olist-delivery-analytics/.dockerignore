@@ -1,0 +1,16 @@
+.git/
+.venv/
+.env
+**/__pycache__/
+**/*.pyc
+data/raw/**
+data/interim/**
+data/processed/**
+module4/mlruns/**
+module4/mlflow.db
+module4/mlflow.db-*
+module5/presentation/.build/**
+.pipeline-build/**
+.prefect-run/**
+reports/privacy_audit.jsonl
+reports/representation_bias_checks.csv
