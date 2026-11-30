@@ -44,7 +44,9 @@ The task is binary classification at checkout: estimate whether an order will ar
 
 The chronological split used 67,529 training, 9,647 validation, and 19,294 test orders. Three expanding-window folds supported coarse-to-fine regularization tuning with preprocessing inside each fold. The latest period was held out. Validation F2 selected threshold 0.2445 to prioritize recall; this reproducible rule is not an approved operating policy.
 
-At the selected threshold, test recall was 90.9%, precision 7.1%, F1 0.133, accuracy 37.0%, ROC-AUC 0.698, and PR-AUC 0.090 versus a 5.3% late-order prevalence. The confusion matrix contains 6,220 true on-time classifications, 12,053 false alerts, 93 missed late deliveries, and 928 detected late deliveries. The model flags 12,981 of 19,294 orders (67.3%). At the conventional 0.50 threshold, recall falls to about 6.3%. This threshold trade-off makes recall relevant to early investigation, but the large false-alert list makes the current model unsuitable for a pilot until operations defines capacity and acceptable costs. Accuracy alone would conceal the missed-case and workload trade-off.
+At the selected threshold, test recall was 90.9%, precision 7.1%, F1 0.133, accuracy 37.0%, ROC-AUC 0.698, and PR-AUC 0.090 versus a 5.3% late-order prevalence. PR-AUC exceeds the 0.053 prevalence baseline but remains low in absolute terms. The confusion matrix contains 6,220 true on-time classifications, 12,053 false alerts, 93 missed late deliveries, and 928 detected late deliveries. It flags 12,981 of 19,294 orders (67.3%). At the conventional 0.50 threshold, it flags 796 orders (4.1%), but detects only 64 of 1,021 late orders (6.3% recall; 8.0% precision) and misses 957. Neither threshold is operationally acceptable on current evidence: lowering it gains recall but floods review; raising it sharply increases missed delays while precision remains low. Accuracy alone hides this trade-off.
+
+**Performance decision.** Keep the model at “no pilot.” Operations must set weekly review capacity and the relative cost of false alerts and missed delays. On a new time-ordered validation period, choose a threshold that maximizes recall under the alert cap (or minimizes an approved cost), then freeze it before final testing. Report precision, recall, alert volume, misses, calibration, PR-AUC, and subgroup counts. No new model was trained for this review.
 
 The figures show hold-out threshold costs, ranking performance, and model score drivers. Read them with the sample, threshold, and limitations.
 
@@ -56,7 +58,9 @@ The figures show hold-out threshold costs, ranking performance, and model score 
 
 *Figure 3. ROC curve on the later-period hold-out; ROC-AUC is 0.698.*
 
-The local MLflow experiment records parameters, metrics, model artifact, and figures under run `d91dc4248b0a4251a01d135bbd4b899c`; registered model `OlistDeliveryRisk` version 2 is staged for review. A “Staging” label is not production approval. The MLflow database and artifact store are local and therefore cannot be independently opened from the public repository. Before final organizational review, publish an access-controlled experiment export or screenshot without exposing raw data, credentials, or sensitive metadata.
+The local MLflow run `d91dc4248b0a4251a01d135bbd4b899c` records parameters, metrics, model, and figures; `OlistDeliveryRisk` version 2 is labeled Staging. Its SQLite database and artifacts are local, so GitHub reviewers cannot open it. MLflow documents remote tracking for shared UI/API access (MLflow, n.d.-a); its current documentation deprecates fixed stages in favor of aliases and version tags (MLflow, n.d.-b). “Staging” is a historical course label, not production approval.
+
+**MLflow corrective action.** Preserve the run and artifact as course evidence. Future runs should use a secured shared server and approved artifact store (MLflow, n.d.-a), logging Git SHA, locked environment, data-manifest hash, feature schema, time split, threshold policy, metrics, fairness results, and model signature—but no raw rows or secrets. Register candidates with owner, intended use, and review metadata; use aliases/tags rather than fixed stages (MLflow, n.d.-b). Promotion requires an accepted workload threshold, fresh temporal test, fairness/privacy review, reproducibility, human approval, and rollback owner. Shared tracking and public evidence are not yet configured.
 
 ## 5. Explainability, fairness, and model limitations
 
@@ -80,13 +84,13 @@ The visuals answer what the threshold flags/misses, how well scores rank cases, 
 
 ## 7. Implementation, monitoring, and incident response
 
-Before any pilot, operations must set an alert cap, response time, and acceptable costs for missed delays and false alerts. The model owner must retrain on recent data, repeat leakage, quality, performance, and subgroup checks, confirm the API threshold, and obtain privacy, ethics, security, and operations sign-off. Do not reuse this hold-out threshold without approval.
+Before a pilot, operations must set alert capacity and error costs. The model owner must validate on recent data, confirm the API threshold, repeat quality and subgroup checks, and obtain privacy, ethics, security, and operations sign-off. Do not reuse this threshold without approval.
 
 Monitor matured-order recall/precision, late prevalence, calibration, alert volume, misses, missingness, feature distributions, regional/category mix, and fairness diagnostics. Review volume and data health weekly; review performance monthly after labels mature. Where lawful representative group data exist, compare error and alert rates, record uncertainty, and suppress small cells. Otherwise demographic fairness is “not measured,” not “passed.” Drift triggers include material score/input shifts, prevalence changes, subgroup gaps, or missingness; intervention limits must be agreed before use.
 
 For group harm, privacy leakage, score-based penalties, alert surges, or pipeline errors, disable scoring, preserve audit logs, notify ethics/privacy and operations owners, investigate impact, correct the cause, and document approval before restart. If harm cannot be bounded or criteria fail, retire the API/dashboard scoring, revoke credentials, retain only required audit records, delete operational data under policy, and notify affected parties where required (NIST, 2023).
 
-The package includes a GitHub Actions workflow for dependency installation, existing unit tests, and image builds. On a successful push to `main`, it also publishes a container image to GitHub Container Registry. Docker Compose runs the local advisory API and monitoring review console. That console is a static prototype using historical metrics, not a live monitoring feed. Container publication is not service deployment; a public API/monitor still needs an approved host, environment protection, and deployment workflow. Those public URLs cannot be supplied until configured.
+The package includes a GitHub Actions workflow for dependency installation, existing unit tests, and image builds. On a successful push to `main`, it also publishes a container image to GitHub Container Registry. Docker Compose runs the local advisory API and monitoring review console. That console is a static prototype using historical metrics, not a live monitoring feed. Container publication is not service deployment; a public API/monitor still needs an approved host, environment protection, and deployment workflow. Those public URLs cannot be supplied until configured. The current CI workflow does not yet retrain or promote models; model release remains a separate, human-approved gate.
 
 ## 8. Ethical AI framework and compliance position
 
@@ -112,6 +116,10 @@ Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., S
 
 Mothilal, R. K., Sharma, A., & Tan, C. (2020). Explaining machine learning classifiers through diverse counterfactual explanations. *Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency*, 607–617. [https://doi.org/10.1145/3351095.3372850](https://doi.org/10.1145/3351095.3372850)
 
+MLflow. (n.d.-a). *MLflow Tracking Server*. [https://mlflow.org/docs/latest/tracking/server/](https://mlflow.org/docs/latest/tracking/server/)
+
+MLflow. (n.d.-b). *Model Registry Workflows*. [https://mlflow.org/docs/latest/ml/model-registry/workflow/](https://mlflow.org/docs/latest/ml/model-registry/workflow/)
+
 National Institute of Standards and Technology. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)* (NIST AI 100-1). [https://doi.org/10.6028/NIST.AI.100-1](https://doi.org/10.6028/NIST.AI.100-1)
 
 Olist. (2018). *Brazilian e-commerce public dataset* [Data set]. Kaggle. [https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
@@ -130,3 +138,4 @@ U.S. Department of Health and Human Services. (n.d.). *Covered entities and busi
 - **MLflow screenshot/public tracking link:** not available; run metadata are local.
 - **AI Disclosure Form:** [Module 4 AI Disclosure Form](https://github.com/snnaim-svg/Nexford/blob/codex/module4-olist-explainability/olist-delivery-analytics/module4/docs/ai_disclosure_form.docx).
 - **Final Project code additions:** `final_project/`, `.github/workflows/final-project-ci.yml`, and root `docker-compose.final.yml`.
+- **Module 4 feedback review:** [Performance and MLflow corrective-action note](https://github.com/snnaim-svg/Nexford/blob/codex/final-project-integration/olist-delivery-analytics/final_project/MODULE4_FEEDBACK_REVIEW.md).

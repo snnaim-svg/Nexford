@@ -6,6 +6,7 @@ This package adds the BAN6800 final report and local service scaffolding while l
 
 - `Olist_Delivery_Risk_Final_Project_Report.docx`: 2,500–3,000 word report with embedded performance and SHAP visuals.
 - `FINAL_PROJECT_REPORT.md`: editable report source, with in-body citations and NXU/APA-style references.
+- `MODULE4_FEEDBACK_REVIEW.md`: performance trade-off analysis and MLflow management corrective actions.
 - `api.py`: local FastAPI advisory service using Module 4's saved model and validation-selected threshold. That threshold has not been approved for operations.
 - `monitoring_app.py`: historical metric review console. It is not a live monitor and has no event feed.
 - `Dockerfile` and root `docker-compose.final.yml`: local two-service launch.
